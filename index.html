@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jewelry Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --ink:#18201e; --muted:#667370;
+  --deep:#0f2e2a; --gold:#b8975a; --gold-soft:#e9dfcb; --line:#dde2df;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;font-weight:400}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(245,246,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--deep);letter-spacing:.02em;text-decoration:none}
+nav{display:flex;gap:22px;align-items:center;font-size:.95rem}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--gold)}
+.btn{display:inline-block;border:1px solid var(--deep);background:var(--deep);color:#fff;padding:11px 24px;border-radius:2px;cursor:pointer;text-decoration:none;font-size:.95rem;transition:background .2s,color .2s}
+.btn:hover{background:var(--gold);border-color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--deep)}
+.btn.ghost:hover{background:var(--deep);color:#fff;border-color:var(--deep)}
+.btn.small{padding:7px 14px;font-size:.85rem}
+.btn.danger{border-color:#9b2c2c;color:#9b2c2c;background:transparent}
+.btn.danger:hover{background:#9b2c2c;color:#fff}
+
+/* hero */
+.hero{background:var(--deep);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:32px;min-height:520px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05;margin-bottom:20px}
+.hero p{color:#c4d0cd;max-width:440px;margin-bottom:32px;font-weight:300;font-size:1.05rem}
+.hero .btn{background:var(--gold);border-color:var(--gold)}
+.hero .btn:hover{background:#fff;color:var(--deep);border-color:#fff}
+.gem{width:100%;max-width:400px;margin:0 auto;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){.gem{animation:none}html{scroll-behavior:auto}}
+
+/* shop */
+section{padding:72px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+h2{font-family:var(--serif);font-weight:500;font-size:2.4rem;color:var(--deep);line-height:1.1}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools input,.tools select,.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--surface);padding:10px 14px;border-radius:2px;min-width:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{border:1px solid var(--line);background:transparent;padding:7px 18px;border-radius:99px;cursor:pointer;font-size:.9rem}
+.chip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px}
+.card{background:var(--surface);cursor:pointer;border:1px solid var(--line);transition:border-color .2s}
+.card:hover{border-color:var(--gold)}
+.ph{aspect-ratio:1/1;background:linear-gradient(135deg,var(--gold-soft),#f7f3ea);display:grid;place-items:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph svg{width:38%;opacity:.55}
+.info{padding:16px 18px 20px}
+.info small{color:var(--muted);font-size:.82rem}
+.info h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin:2px 0 6px;line-height:1.2}
+.price{color:var(--gold);font-weight:500}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 0}
+
+/* about / contact */
+.about{background:var(--surface);border-block:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about p{color:var(--muted);max-width:52ch}
+footer{background:var(--deep);color:#b5c3c0;padding:36px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#fff}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,20,18,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal.open{display:flex}
+.box{background:var(--surface);max-width:820px;width:100%;max-height:92vh;overflow:auto;position:relative}
+.box.narrow{max-width:380px;padding:32px}
+.x{position:absolute;top:10px;right:14px;background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--muted);z-index:2}
+.detail{display:grid;grid-template-columns:1fr 1fr}
+.detail .info{padding:36px 32px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.detail h3{font-size:2rem}
+.detail p{color:var(--muted)}
+
+/* admin */
+#admin{display:none;background:#eef0ee;border-bottom:1px solid var(--line);padding:40px 0}
+#admin.open{display:block}
+.admin-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+.note{background:var(--gold-soft);padding:12px 16px;font-size:.9rem;margin:14px 0 24px;border-left:3px solid var(--gold)}
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;background:var(--surface);padding:24px;border:1px solid var(--line)}
+.field{display:flex;flex-direction:column;gap:5px;font-size:.88rem}
+.field.full{grid-column:1/-1}
+.field textarea{min-height:80px;resize:vertical}
+.preview{width:90px;height:90px;object-fit:cover;border:1px solid var(--line);display:none}
+.list{margin-top:24px;display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);padding:10px 14px}
+.row .t{width:54px;height:54px;flex:none;background:var(--gold-soft);overflow:hidden}
+.row .t img{width:100%;height:100%;object-fit:cover}
+.row .n{flex:1;min-width:0}
+.row .n b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.err{color:#9b2c2c;font-size:.88rem;min-height:1.2em;margin-top:8px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 22px;font-size:.92rem;display:none;z-index:60}
+
+@media (max-width:760px){
+  .hero .wrap,.about .wrap,.detail,.form{grid-template-columns:1fr}
+  .hero .wrap{padding-block:48px;min-height:0}
+  .gem{max-width:220px}
+  nav a.hide{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" id="logoText">Jewelry Shop</a>
+    <nav>
+      <a class="hide" href="#shop">Collection</a>
+      <a class="hide" href="#about">About</a>
+      <a class="hide" href="#contact">Contact</a>
+      <button class="btn ghost small" id="adminBtn">Admin</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ADMIN PANEL (hidden until login) -->
+<div id="admin">
+  <div class="wrap">
+    <div class="admin-top">
+      <h2>Admin panel</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small" id="exportBtn">Download products.json</button>
+        <label class="btn ghost small" style="margin:0">Import<input type="file" id="importFile" accept=".json" hidden></label>
+        <button class="btn ghost small" id="logoutBtn">Log out</button>
+      </div>
+    </div>
+    <div class="note" id="note">
+      Changes you make here are saved in this browser only. To show them to visitors, click <b>Download products.json</b> and upload that file to your GitHub repository, replacing the old one.
+    </div>
+
+    <div class="form">
+      <input type="hidden" id="fId">
+      <div class="field"><label for="fName">Item name</label><input id="fName" required></div>
+      <div class="field"><label for="fCat">Category</label>
+        <input id="fCat" list="cats" placeholder="Rings, Earrings, Necklaces…"><datalist id="cats"></datalist></div>
+      <div class="field"><label for="fPrice">Price</label><input id="fPrice" type="number" min="0" step="1"></div>
+      <div class="field"><label for="fImg">Photo</label><input id="fImg" type="file" accept="image/*"></div>
+      <div class="field full"><label for="fDesc">Description</label><textarea id="fDesc"></textarea></div>
+      <div class="field full"><img class="preview" id="preview" alt="Photo preview"></div>
+      <div class="field full" style="flex-direction:row;gap:10px">
+        <button class="btn" id="saveBtn">Add item</button>
+        <button class="btn ghost" id="cancelBtn" style="display:none">Cancel edit</button>
+      </div>
+    </div>
+    <div class="list" id="adminList"></div>
+  </div>
+</div>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1 id="heroTitle">Jewelry made to be worn every day</h1>
+        <p id="heroText">Rings, earrings, necklaces and bracelets, chosen one piece at a time. Browse the collection and message us to order.</p>
+        <a class="btn" href="#shop">View collection</a>
+      </div>
+      <svg class="gem" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e3c3"/><stop offset="1" stop-color="#b8975a"/></linearGradient>
+        </defs>
+        <polygon points="50,60 150,60 185,95 100,180 15,95" fill="none" stroke="url(#g1)" stroke-width="2.5" stroke-linejoin="round"/>
+        <polygon points="50,60 85,95 115,95 150,60" fill="none" stroke="#b8975a" stroke-width="1.5" stroke-linejoin="round"/>
+        <polyline points="15,95 185,95" stroke="#b8975a" stroke-width="1.5" fill="none"/>
+        <polyline points="85,95 100,180 115,95" stroke="#b8975a" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        <polyline points="50,60 85,95 15,95" stroke="#b8975a" stroke-width="1" fill="none" opacity=".6"/>
+        <polyline points="150,60 115,95 185,95" stroke="#b8975a" stroke-width="1" fill="none" opacity=".6"/>
+        <polygon points="85,95 115,95 100,60" fill="url(#g1)" opacity=".35"/>
+      </svg>
+    </div>
+  </div>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="head">
+        <h2>Collection</h2>
+        <div class="tools">
+          <input id="search" type="search" placeholder="Search items" aria-label="Search items">
+          <select id="sort" aria-label="Sort items">
+            <option value="new">Newest</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <h2 id="aboutTitle">About our shop</h2>
+      <p id="aboutText">We are a small jewelry shop. Every piece in the collection is checked by hand before it reaches you. Message us with the item you like and we will confirm price, size and delivery.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="head"><h2>Order or ask a question</h2></div>
+      <p style="color:var(--muted);margin-bottom:20px">Open any item and use the WhatsApp button, or message us directly.</p>
+      <a class="btn" id="waMain" target="_blank" rel="noopener">Message on WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="footName">Jewelry Shop</span>
+    <span id="footContact"></span>
+  </div>
+</footer>
+
+<!-- Product modal -->
+<div class="modal" id="pModal" role="dialog" aria-modal="true" aria-label="Item details">
+  <div class="box"><button class="x" data-close aria-label="Close">&times;</button><div class="detail" id="pDetail"></div></div>
+</div>
+
+<!-- Login modal -->
+<div class="modal" id="lModal" role="dialog" aria-modal="true" aria-label="Admin login">
+  <div class="box narrow">
+    <button class="x" data-close aria-label="Close">&times;</button>
+    <h2 style="font-size:1.8rem;margin-bottom:16px">Admin login</h2>
+    <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div>
+    <div class="err" id="loginErr"></div>
+    <button class="btn" id="loginBtn" style="margin-top:12px;width:100%">Log in</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ EDIT THESE SETTINGS ============ */
+const CONFIG = {
+  shopName: "Jewelry Shop",
+  currency: "Rs",
+  whatsapp: "923001234567",      // your number: country code + number, no + or spaces
+  phoneText: "WhatsApp: +92 300 1234567",
+  adminPassword: "admin123"      // CHANGE THIS
+};
+/* ============================================= */
+
+const $ = id => document.getElementById(id);
+const DRAFT_KEY = "jewelry_draft_v1";
+const AUTH_KEY = "jewelry_admin_v1";
+let products = [], published = [], category = "All", isAdmin = false;
+
+/* ---------- helpers ---------- */
+const fmt = n => n ? `${CONFIG.currency} ${Number(n).toLocaleString()}` : "Price on request";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gemIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="#b8975a" stroke-width="1.2"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M2 10h20M9 4l-2 6 5 11 5-11-2-6"/></svg>`;
+const waLink = txt => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2600)}
+const safeGet = k => { try { return localStorage.getItem(k) } catch { return null } };
+const safeSet = (k,v) => { try { localStorage.setItem(k,v); return true } catch { return false } };
+const safeDel = k => { try { localStorage.removeItem(k) } catch {} };
+
+/* ---------- settings in page ---------- */
+document.title = CONFIG.shopName;
+$("logoText").textContent = CONFIG.shopName;
+$("footName").textContent = `© ${new Date().getFullYear()} ${CONFIG.shopName}`;
+$("footContact").textContent = CONFIG.phoneText;
+$("waMain").href = waLink(`Hello ${CONFIG.shopName}, I have a question.`);
+
+/* ---------- data ---------- */
+async function load(){
+  try {
+    const r = await fetch("products.json?v=" + Date.now());
+    published = await r.json();
+  } catch { published = []; }
+  const draft = safeGet(DRAFT_KEY);
+  products = (safeGet(AUTH_KEY) === "1" && draft) ? JSON.parse(draft) : published;
+  if (safeGet(AUTH_KEY) === "1") openAdmin(true);
+  render();
+}
+function saveDraft(){
+  if (!safeSet(DRAFT_KEY, JSON.stringify(products))) toast("Browser storage is full. Download products.json now.");
+}
+
+/* ---------- storefront ---------- */
+function render(){
+  const cats = ["All", ...new Set(products.map(p => p.category).filter(Boolean))];
+  if (!cats.includes(category)) category = "All";
+  $("chips").innerHTML = cats.map(c => `<button class="chip ${c===category?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  $("cats").innerHTML = cats.filter(c=>c!=="All").map(c => `<option value="${esc(c)}">`).join("");
+
+  const q = $("search").value.trim().toLowerCase();
+  let list = products.filter(p => (category==="All" || p.category===category) &&
+    (!q || (p.name+" "+p.description+" "+p.category).toLowerCase().includes(q)));
+  const s = $("sort").value;
+  if (s==="low") list.sort((a,b)=>a.price-b.price);
+  else if (s==="high") list.sort((a,b)=>b.price-a.price);
+  else list = list.slice().reverse();
+
+  $("grid").innerHTML = list.length ? list.map(p => `
+    <article class="card" data-id="${esc(p.id)}" tabindex="0">
+      <div class="ph">${p.image ? `<img src="${p.image}" alt="${esc(p.name)}" loading="lazy">` : gemIcon}</div>
+      <div class="info"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><span class="price">${fmt(p.price)}</span></div>
+    </article>`).join("") : `<div class="empty">No items found. ${isAdmin ? "Add your first item in the admin panel above." : "Please check back soon."}</div>`;
+
+  if (isAdmin) renderAdminList();
+}
+function openProduct(id){
+  const p = products.find(x => x.id === id); if (!p) return;
+  $("pDetail").innerHTML = `
+    <div class="ph" style="aspect-ratio:auto;min-height:320px">${p.image ? `<img src="${p.image}" alt="${esc(p.name)}">` : gemIcon}</div>
+    <div class="info">
+      <small>${esc(p.category)}</small>
+      <h3>${esc(p.name)}</h3>
+      <span class="price" style="font-size:1.25rem">${fmt(p.price)}</span>
+      <p>${esc(p.description)}</p>
+      <a class="btn" target="_blank" rel="noopener" href="${waLink(`Hello, I want to order: ${p.name} (${fmt(p.price)})`)}">Order on WhatsApp</a>
+    </div>`;
+  $("pModal").classList.add("open");
+}
+$("grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openProduct(c.dataset.id); });
+$("grid").addEventListener("keydown", e => { if (e.key==="Enter"){ const c = e.target.closest(".card"); if (c) openProduct(c.dataset.id); }});
+$("chips").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c){ category = c.dataset.cat; render(); }});
+$("search").addEventListener("input", render);
+$("sort").addEventListener("change", render);
+
+/* ---------- modals ---------- */
+document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest(".modal").classList.remove("open")));
+document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => { if (e.target===m) m.classList.remove("open"); }));
+document.addEventListener("keydown", e => { if (e.key==="Escape") document.querySelectorAll(".modal.open").forEach(m => m.classList.remove("open")); });
+
+/* ---------- admin ---------- */
+function openAdmin(silent){
+  isAdmin = true;
+  $("admin").classList.add("open");
+  $("adminBtn").textContent = "Admin";
+  if (!silent) window.scrollTo({top:0,behavior:"smooth"});
+  render();
+}
+$("adminBtn").addEventListener("click", () => {
+  if (isAdmin) { $("admin").classList.toggle("open"); return; }
+  $("loginErr").textContent = ""; $("pw").value = ""; $("lModal").classList.add("open"); $("pw").focus();
+});
+function login(){
+  if ($("pw").value === CONFIG.adminPassword){
+    safeSet(AUTH_KEY, "1");
+    $("lModal").classList.remove("open");
+    const d = safeGet(DRAFT_KEY); if (d) products = JSON.parse(d);
+    openAdmin();
+  } else $("loginErr").textContent = "Wrong password. Try again.";
+}
+$("loginBtn").addEventListener("click", login);
+$("pw").addEventListener("keydown", e => { if (e.key==="Enter") login(); });
+$("logoutBtn").addEventListener("click", () => {
+  safeDel(AUTH_KEY); isAdmin = false; products = published;
+  $("admin").classList.remove("open"); render(); toast("Logged out");
+});
+
+function resizeImage(file){
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onerror = rej;
+    fr.onload = () => {
+      const img = new Image();
+      img.onerror = rej;
+      img.onload = () => {
+        const max = 900, k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        res(c.toDataURL("image/jpeg", .8));
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+let currentImage = "";
+$("fImg").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { currentImage = await resizeImage(f); $("preview").src = currentImage; $("preview").style.display = "block"; }
+  catch { toast("Could not read that image. Try a JPG or PNG."); }
+});
+function resetForm(){
+  ["fId","fName","fCat","fPrice","fDesc"].forEach(i => $(i).value = "");
+  $("fImg").value = ""; currentImage = ""; $("preview").style.display = "none";
+  $("saveBtn").textContent = "Add item"; $("cancelBtn").style.display = "none";
+}
+$("cancelBtn").addEventListener("click", resetForm);
+$("saveBtn").addEventListener("click", () => {
+  const name = $("fName").value.trim();
+  if (!name) { toast("Enter an item name first."); $("fName").focus(); return; }
+  const id = $("fId").value;
+  const data = { name, category: $("fCat").value.trim() || "Other", price: Number($("fPrice").value) || 0,
+                 description: $("fDesc").value.trim(), image: currentImage };
+  if (id) { products = products.map(p => p.id===id ? {...p, ...data} : p); toast("Item saved"); }
+  else { products.push({ id: "p" + Date.now(), ...data }); toast("Item added"); }
+  saveDraft(); resetForm(); render();
+});
+function renderAdminList(){
+  $("adminList").innerHTML = products.map(p => `
+    <div class="row">
+      <div class="t">${p.image ? `<img src="${p.image}" alt="">` : ""}</div>
+      <div class="n"><b>${esc(p.name)}</b><small style="color:var(--muted)">${esc(p.category)} · ${fmt(p.price)}</small></div>
+      <button class="btn ghost small" data-edit="${esc(p.id)}">Edit</button>
+      <button class="btn danger small" data-del="${esc(p.id)}">Delete</button>
+    </div>`).join("");
+}
+$("adminList").addEventListener("click", e => {
+  const ed = e.target.closest("[data-edit]"), dl = e.target.closest("[data-del]");
+  if (ed) {
+    const p = products.find(x => x.id === ed.dataset.edit);
+    $("fId").value = p.id; $("fName").value = p.name; $("fCat").value = p.category;
+    $("fPrice").value = p.price || ""; $("fDesc").value = p.description; currentImage = p.image || "";
+    if (currentImage) { $("preview").src = currentImage; $("preview").style.display = "block"; } else $("preview").style.display = "none";
+    $("saveBtn").textContent = "Save changes"; $("cancelBtn").style.display = "inline-block";
+    $("fName").scrollIntoView({behavior:"smooth", block:"center"});
+  }
+  if (dl && confirm("Delete this item?")) {
+    products = products.filter(x => x.id !== dl.dataset.del); saveDraft(); render(); toast("Item deleted");
+  }
+});
+$("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(products, null, 2)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "products.json"; a.click();
+  URL.revokeObjectURL(a.href);
+  toast("Downloaded. Upload it to GitHub to publish.");
+});
+$("importFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (!Array.isArray(data)) throw 0;
+    products = data; saveDraft(); render(); toast("Imported " + data.length + " items");
+  } catch { toast("That file is not a valid products.json."); }
+  e.target.value = "";
+});
+
+load();
+</script>
+</body>
+</html>
